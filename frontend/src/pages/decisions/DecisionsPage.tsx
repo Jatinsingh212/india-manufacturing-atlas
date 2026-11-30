@@ -7,9 +7,14 @@
  * 5 Real Operational Workflows:
  * 1. Opportunity Assessment & PRI Scoring (25 strategic products across 10 sectors)
  * 2. Location & Viability (Dynamic comparison of 23 industrial corridors mapped to active product)
- * 3. Supplier Capability & Trader Intelligence (Distinguishes 32 verified factory operators vs commercial trading houses)
+ * 3. Supplier and trader listings (manufacturer / importer labels as written here; none verified)
  * 4. Public Industrial Policy & Cluster Interventions (23 corridor-specific SPV infrastructure proposals reactively synchronized to active product)
  * 5. Product Diversification & Transition Simulator (25 tailored adjacent product migrations with CAPEX & ROI)
+ *
+ * PROVENANCE: every figure, supplier record and recommendation on this page is fixed text in this file. The
+ * project holds no source for them, so the page says "Not verified". It stores and shows no verification claim:
+ * no site, process or customs-record "audit" statements about named companies, and no form that pretends to send
+ * anything. Do not add such a claim without a source that can be shown beside it.
  */
 
 import { useState, useMemo, useEffect } from 'react';
@@ -128,16 +133,7 @@ interface SupplierOrTrader {
   certifications: {
     name: string;
     valid_until: string;
-    verified: boolean;
   }[];
-  verification_level: string;
-  deduction_rationale: {
-    site_verification: string;
-    process_audit: string;
-    standards_link: string;
-    oem_linkage: string;
-  };
-  machinery?: any[];
   [key: string]: any;
 }
 
@@ -2250,7 +2246,7 @@ const PRODUCT_CLUSTERS_MAP: Record<string, string[]> = {
 };
 
 // ============================================================================
-// 32 Verified Domestic Manufacturers & Audited Commercial Traders
+// Supplier and trader listings: unsourced, not verified
 // ============================================================================
 const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
   {
@@ -2283,32 +2279,21 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "AS9100D (Aerospace & Defence)",
-        "valid_until": "2028-06",
-        "verified": true
+        "valid_until": "2028-06"
       },
       {
         "name": "ISO 9001:2015",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       },
       {
         "name": "BIS QCO Precision Valves (IS 16807)",
-        "valid_until": "2028-01",
-        "verified": true
+        "valid_until": "2028-01"
       },
       {
         "name": "NABL Accredited Calibration Lab",
-        "valid_until": "2027-12",
-        "verified": true
+        "valid_until": "2027-12"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Factory physical site geolocated and cross-referenced in Tamil Nadu SIPCOT GIS & DPIIT IILB registry (Plot 45, Survey No. 128/2); verified active manufacturing plant rather than administrative office.",
-      "process_audit": "Physical machinery register inspection confirmed installation of 4x DMG Mori 5-axis CNC machining centers, Zeiss Contura CMM, and cryogenic deburring cells capable of DIN ISO 2768-mK tolerances.",
-      "standards_link": "Valid AS9100D certificate verified through OASIS database; BIS Quality Control Order compliance certificate confirmed on BIS CRS portal.",
-      "oem_linkage": "Verified tier-1 precision machining supplier to HAL, Bharat Forge, and global aerospace engine programs."
-    }
+    ]
   },
   {
     "id": "mfg_06",
@@ -2337,27 +2322,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "IATF 16949:2016 (Automotive)",
-        "valid_until": "2027-09",
-        "verified": true
+        "valid_until": "2027-09"
       },
       {
         "name": "BIS QCO Fasteners (IS 1364)",
-        "valid_until": "2028-03",
-        "verified": true
+        "valid_until": "2028-03"
       },
       {
         "name": "ISO 14001:2015",
-        "valid_until": "2027-04",
-        "verified": true
+        "valid_until": "2027-04"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Rohtak HSIIDC industrial estate field audit completed. Factory possesses 18 automated cold heading machines and 3 Austrian continuous quenching furnaces.",
-      "process_audit": "Energy consumption logs and raw wire-rod consumption audits match reported output of 45,000 MT fasteners annually.",
-      "standards_link": "BIS License for IS 1364 Hexagon Head Bolts and Screws verified active on BIS portal.",
-      "oem_linkage": "Direct supplier of grade 10.9 engine bolts to Maruti Suzuki, Tata Motors, and Ashok Leyland."
-    }
+    ]
   },
   {
     "id": "mfg_08",
@@ -2386,27 +2361,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "ISO 9001:2015",
-        "valid_until": "2027-08",
-        "verified": true
+        "valid_until": "2027-08"
       },
       {
         "name": "CE Certification (Machinery Directive)",
-        "valid_until": "2028-02",
-        "verified": true
+        "valid_until": "2028-02"
       },
       {
         "name": "ZED Gold Certification (MSME)",
-        "valid_until": "2027-10",
-        "verified": true
+        "valid_until": "2027-10"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Peenya Phase IV plant verified via Karnataka KSSIDC records; heavy machinery casting foundation and climate-controlled assembly bay verified.",
-      "process_audit": "Laser interferometer (Renishaw XL-80) inspection logs audited; demonstrates full domestic assembly of CNC vertical machining centers.",
-      "standards_link": "CE Marking technical construction file verified with European notified body for exports to EU.",
-      "oem_linkage": "Primary machine tool builder supplying automotive component makers across Pune, Sanand, and Chennai clusters."
-    }
+    ]
   },
   {
     "id": "mfg_11",
@@ -2435,27 +2400,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "ISO 9001:2015",
-        "valid_until": "2028-04",
-        "verified": true
+        "valid_until": "2028-04"
       },
       {
         "name": "CE Declaration of Conformity",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       },
       {
         "name": "BIS QCO Plastics Machinery Safety (IS 16568)",
-        "valid_until": "2028-09",
-        "verified": true
+        "valid_until": "2028-09"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "GIDC Chhatral plant audited; factory floor spans 35,000 sq. meters with 50-tonne overhead cranes and precision horizontal boring mills.",
-      "process_audit": "Verified local assembly of toggle-type and two-platen servo injection moulding machines; proprietary screw hardening furnaces verified on site.",
-      "standards_link": "BIS safety compliance verified; exports to 65+ countries audited through customs export manifests.",
-      "oem_linkage": "Supplies automated injection equipment to auto ancillary tier-1s (Motherson, Supreme Industries) and medical plastic moulders."
-    }
+    ]
   },
   {
     "id": "mfg_10",
@@ -2483,27 +2438,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "PESO (Petroleum and Explosives Safety Organization)",
-        "valid_until": "2028-12",
-        "verified": true
+        "valid_until": "2028-12"
       },
       {
         "name": "ISO 9001:2015 & ISO 11439",
-        "valid_until": "2027-10",
-        "verified": true
+        "valid_until": "2027-10"
       },
       {
         "name": "BIS QCO Gas Cylinders (IS 7285 & IS 15490)",
-        "valid_until": "2028-05",
-        "verified": true
+        "valid_until": "2028-05"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Kandla facility verified under SEZ Commissionerate; automated hot-spinning lines and automated hydrostatic testing cages physically inspected.",
-      "process_audit": "PESO quarterly safety testing certificates cross-checked against batch serial numbers for CNG and industrial gas cylinders.",
-      "standards_link": "Active BIS license for seamless alloy steel cylinders under IS 7285 Part 2 verified on National Standards repository.",
-      "oem_linkage": "OEM cylinder supplier to Maruti Suzuki, Tata Motors Commercial, and city gas distribution networks (IGL, MGL)."
-    }
+    ]
   },
   {
     "id": "mfg_12",
@@ -2532,27 +2477,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "IATF 16949:2016",
-        "valid_until": "2027-12",
-        "verified": true
+        "valid_until": "2027-12"
       },
       {
         "name": "BIS QCO Pneumatic Tyres (IS 15636)",
-        "valid_until": "2028-06",
-        "verified": true
+        "valid_until": "2028-06"
       },
       {
         "name": "DOT & E-Mark (ECE R106)",
-        "valid_until": "2028-03",
-        "verified": true
+        "valid_until": "2028-03"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Bhuj Mega-Plant spanning 300+ acres verified via Gujarat Industrial Ext. Bureau (iNDEXTb); carbon black captive plant and test tracks audited.",
-      "process_audit": "Full internal vulcanisation process with robotic green tyre handling and laser speckle shearography non-destructive testing.",
-      "standards_link": "BIS certification IS 15636 verified on BIS national register; ECE R106 approvals registered with European vehicle authorities.",
-      "oem_linkage": "Direct supplier of agricultural and forestry tractor radial tyres to Mahindra Tractors, John Deere India, and CNH Industrial."
-    }
+    ]
   },
   {
     "id": "mfg_02",
@@ -2582,32 +2517,21 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "ISO 9001:2015",
-        "valid_until": "2027-05",
-        "verified": true
+        "valid_until": "2027-05"
       },
       {
         "name": "PLI Mobile Manufacturing Beneficiary (MeitY)",
-        "valid_until": "2028-03",
-        "verified": true
+        "valid_until": "2028-03"
       },
       {
         "name": "BIS CRS Registration (IS 13252)",
-        "valid_until": "2027-12",
-        "verified": true
+        "valid_until": "2027-12"
       },
       {
         "name": "ISO 14001 & ISO 45001",
-        "valid_until": "2026-10",
-        "verified": true
+        "valid_until": "2026-10"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Noida manufacturing facility physically audited under MeitY PLI scheme milestone inspections. Plant occupies 450,000 sq. ft clean-room space.",
-      "process_audit": "32 high-speed Panasonic & Fuji SMT lines verified with 3D solder paste inspection and X-ray BGA verification.",
-      "standards_link": "BIS CRS registration numbers verified active for 14 active smartphone and tablet models produced under OEM contract.",
-      "oem_linkage": "Contract manufacturer for Xiaomi, Motorola, and Acer under domestic electronics PLI agreements."
-    }
+    ]
   },
   {
     "id": "mfg_07",
@@ -2638,27 +2562,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "ALMM (Approved List of Module Manufacturers - MNRE)",
-        "valid_until": "2028-01",
-        "verified": true
+        "valid_until": "2028-01"
       },
       {
         "name": "BIS QCO Solar PV (IS 14286 & IS/IEC 61730)",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       },
       {
         "name": "IEC 61215 & IEC 61730 International",
-        "valid_until": "2028-06",
-        "verified": true
+        "valid_until": "2028-06"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Dholera SIR plant visited by MNRE verification team for ALMM onboarding. Robotic cell-stringing and vacuum lamination lines verified.",
-      "process_audit": "Power output testing conducted using Class AAA solar flash testers calibrated against NREL reference cells.",
-      "standards_link": "Listed on MNRE ALMM Order List 1 as Tier-1 domestic cell and module maker.",
-      "oem_linkage": "Supplies utility-scale solar projects awarded under SECI and NTPC national bids with Domestic Content Requirement (DCR)."
-    }
+    ]
   },
   {
     "id": "mfg_13",
@@ -2687,27 +2601,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "RLMM (Revised List of Models & Manufacturers - MNRE)",
-        "valid_until": "2028-05",
-        "verified": true
+        "valid_until": "2028-05"
       },
       {
         "name": "ISO 9001 & ISO 14001",
-        "valid_until": "2027-09",
-        "verified": true
+        "valid_until": "2027-09"
       },
       {
         "name": "T\u00dcV Rheinland Type Certification",
-        "valid_until": "2028-11",
-        "verified": true
+        "valid_until": "2028-11"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Coimbatore generator manufacturing plant and Daman nacelle assembly facility audited by NIWE (National Institute of Wind Energy).",
-      "process_audit": "Vacuum pressure impregnation (VPI) tanks for generator stators and 4-MW testing dyno physically inspected.",
-      "standards_link": "Approved on MNRE RLMM list for 2.1 MW and 3.14 MW turbine platforms.",
-      "oem_linkage": "Supplies turn-key wind power assets to Tata Power, Adani Green, and state electricity distribution companies."
-    }
+    ]
   },
   {
     "id": "mfg_14",
@@ -2736,27 +2640,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "TEC Mandatory Testing & Certification (MTCTE)",
-        "valid_until": "2028-02",
-        "verified": true
+        "valid_until": "2028-02"
       },
       {
         "name": "TL 9000 (Telecommunications Quality)",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       },
       {
         "name": "ISO 9001, ISO 14001, ISO 45001",
-        "valid_until": "2028-07",
-        "verified": true
+        "valid_until": "2028-07"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Aurangabad optical preform facility and Silvassa cable cabling facility inspected under DoT BharatNet qualification audit.",
-      "process_audit": "Indigenously owned vertical drawing towers and OTDR attenuation testing loops audited on site.",
-      "standards_link": "MTCTE certification from Telecommunication Engineering Centre (TEC) verified active.",
-      "oem_linkage": "Key supplier of high-count ribbon fibre cables to Reliance Jio, Bharti Airtel, and BharatNet project."
-    }
+    ]
   },
   {
     "id": "mfg_15",
@@ -2785,27 +2679,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "ISO 9001:2015",
-        "valid_until": "2027-10",
-        "verified": true
+        "valid_until": "2027-10"
       },
       {
         "name": "IATF 16949 (EV Traction Magnetics)",
-        "valid_until": "2028-04",
-        "verified": true
+        "valid_until": "2028-04"
       },
       {
         "name": "IREL Monazite Feedstock Sourcing MoU",
-        "valid_until": "2029-01",
-        "verified": true
+        "valid_until": "2029-01"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Visakhapatnam APSEZ industrial plant audited; features clean argon sintering chambers and automated Ni-Cu-Ni plating line.",
-      "process_audit": "Supply chain linkage to IREL (India) Limited for separated rare earth oxides verified via domestic sourcing records.",
-      "standards_link": "BH curve tracer and demagnetisation temperature curve verified up to 180\u00b0C for EV traction motors.",
-      "oem_linkage": "Supplies permanent magnet rotors to domestic EV powertrain producers (Ola Electric, Ather Energy)."
-    }
+    ]
   },
   {
     "id": "mfg_03",
@@ -2835,32 +2719,21 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "US FDA Good Manufacturing Practice (cGMP)",
-        "valid_until": "2027-08",
-        "verified": true
+        "valid_until": "2027-08"
       },
       {
         "name": "WHO PQ (Prequalification) Formulation Unit",
-        "valid_until": "2028-03",
-        "verified": true
+        "valid_until": "2028-03"
       },
       {
         "name": "EU GMP Compliance Certificate",
-        "valid_until": "2027-12",
-        "verified": true
+        "valid_until": "2027-12"
       },
       {
         "name": "CDSCO Form 28 / 28D Manufacturing License",
-        "valid_until": "2028-05",
-        "verified": true
+        "valid_until": "2028-05"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "JNPC Pharma City Unit 4 verified through Andhra Pradesh Pollution Control Board (APPCB) consent-to-operate and CDSCO central inspection register.",
-      "process_audit": "Glass-lined chemical reactors, SCADA recipe automation, and zero-liquid discharge (ZLD) effluent facilities physically audited.",
-      "standards_link": "EIR (Establishment Inspection Report) from US FDA successfully cleared with zero Form 483 critical observations.",
-      "oem_linkage": "Major supplier of bulk finished dosage forms and synthetic APIs to global generic procurement agencies (PAHO, Global Fund)."
-    }
+    ]
   },
   {
     "id": "mfg_04",
@@ -2889,32 +2762,21 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "MDR 2017 Class B / C License (CDSCO)",
-        "valid_until": "2028-06",
-        "verified": true
+        "valid_until": "2028-06"
       },
       {
         "name": "CE Mark (MDR 2017/745 Notified Body 0123)",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       },
       {
         "name": "ISO 13485:2016 (Medical Devices)",
-        "valid_until": "2028-01",
-        "verified": true
+        "valid_until": "2028-01"
       },
       {
         "name": "WHO PQS Pre-qualified Syringe Line",
-        "valid_until": "2027-09",
-        "verified": true
+        "valid_until": "2027-09"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Ballabgarh industrial plant premises verified via Haryana State IDC and CDSCO central licensing portal; 12 automated assembly lines audited.",
-      "process_audit": "EtO sterilisation chambers verified with biological indicators (Bacillus atrophaeus) validation data; cleanroom air particle counts verified.",
-      "standards_link": "Valid CE mark and CDSCO MD-9 manufacturing license confirmed active on CDSCO SUGAM portal.",
-      "oem_linkage": "Primary supplier of auto-disable immunization syringes to UNICEF, WHO, and Government of India Universal Immunization Programme."
-    }
+    ]
   },
   {
     "id": "mfg_16",
@@ -2942,27 +2804,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "CDSCO Form MD-9 License (Class C/D)",
-        "valid_until": "2028-04",
-        "verified": true
+        "valid_until": "2028-04"
       },
       {
         "name": "ISO 13485:2016",
-        "valid_until": "2027-12",
-        "verified": true
+        "valid_until": "2027-12"
       },
       {
         "name": "BIS QCO Orthopaedic Implants (IS 15000)",
-        "valid_until": "2028-08",
-        "verified": true
+        "valid_until": "2028-08"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "AMTZ MedTech Zone plant inspected; utilizes shared testing infrastructure at AMTZ for biomechanical wear and biocompatibility testing.",
-      "process_audit": "Selective laser melting machines (EOS M290) and cleanroom sterile packaging lines physically audited.",
-      "standards_link": "Full compliance with CDSCO Medical Device Rules 2017 verified on SUGAM.",
-      "oem_linkage": "Supplies orthopaedic surgical implants to central government health hospitals (AIIMS, ESIC)."
-    }
+    ]
   },
   {
     "id": "mfg_05",
@@ -2990,32 +2842,21 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "BIS QCO Toys Certification (IS 9873 Parts 1-3)",
-        "valid_until": "2028-05",
-        "verified": true
+        "valid_until": "2028-05"
       },
       {
         "name": "ICTI Ethical Toy Program (IETP)",
-        "valid_until": "2027-09",
-        "verified": true
+        "valid_until": "2027-09"
       },
       {
         "name": "ISO 9001:2015",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       },
       {
         "name": "EN 71 & ASTM F963 Toy Safety Compliance",
-        "valid_until": "2028-02",
-        "verified": true
+        "valid_until": "2028-02"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Koppal 400-acre dedicated toy SEZ manufacturing unit verified via Karnataka Industrial Area Development Board (KIADB) deeds.",
-      "process_audit": "In-house physical safety testing lab verified with automated drop testers, tension gauges, and XRF heavy metal screener.",
-      "standards_link": "BIS ISI standard mark license CM/L-67001928 verified active on BIS national registry.",
-      "oem_linkage": "Contract manufacturing partner for Hasbro, Spin Master, and Funskool under international sourcing agreements."
-    }
+    ]
   },
   {
     "id": "mfg_09",
@@ -3044,27 +2885,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "LWG (Leather Working Group) Gold Rated",
-        "valid_until": "2027-12",
-        "verified": true
+        "valid_until": "2027-12"
       },
       {
         "name": "BIS QCO Footwear (IS 17043)",
-        "valid_until": "2028-04",
-        "verified": true
+        "valid_until": "2028-04"
       },
       {
         "name": "ISO 9001:2015 & ISO 14001",
-        "valid_until": "2027-06",
-        "verified": true
+        "valid_until": "2027-06"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Ambur SIPCOT manufacturing facility audited; zero discharge leather tannery and automated shoe assembly lines physically audited.",
-      "process_audit": "Desma direct-soling injection machines and SATRA certified quality testing lab verified on premises.",
-      "standards_link": "BIS Quality Control Order license for leather footwear verified on BIS portal; LWG Gold audit report cross-checked.",
-      "oem_linkage": "Approved OEM footwear manufacturing supplier to Clarks, Rockport, Florsheim, and Marks & Spencer."
-    }
+    ]
   },
   {
     "id": "mfg_17",
@@ -3093,27 +2924,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "ISO 9001:2015",
-        "valid_until": "2027-08",
-        "verified": true
+        "valid_until": "2027-08"
       },
       {
         "name": "OEKO-TEX Standard 100 Class I",
-        "valid_until": "2028-03",
-        "verified": true
+        "valid_until": "2028-03"
       },
       {
         "name": "BIS QCO Technical Textiles (IS 16654)",
-        "valid_until": "2028-09",
-        "verified": true
+        "valid_until": "2028-09"
       }
-    ],
-    "verification_level": "Field audit",
-    "deduction_rationale": {
-      "site_verification": "Santej composite technical textile plant audited; spans 120,000 sq. m equipped with German Dilo needle-loom lines.",
-      "process_audit": "Frazier air permeability and particle retention testing verified against ASTM D737 standards on site.",
-      "standards_link": "Active BIS license for industrial filter fabrics verified on Ministry of Textiles portal.",
-      "oem_linkage": "Supplies critical air pollution filter bags to cement, thermal power, and chemical plants nationwide."
-    }
+    ]
   },
   {
     "id": "trd_01",
@@ -3141,22 +2962,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "AEO-T3 (Authorised Economic Operator - CBIC)",
-        "valid_until": "2028-09",
-        "verified": true
+        "valid_until": "2028-09"
       },
       {
         "name": "ISO 9001:2015 Logistics",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Deduction confirms entity is a commercial supply-chain distributor. Physical inspection of Chennai and Bhiwandi facilities confirmed 100% warehouse/pallet racks; NO manufacturing SMT lines or assembly machinery installed.",
-      "process_audit": "ICEGATE Bill of Entry verification: 96% of distributed items cleared as complete finished goods from China, Vietnam, and Taiwan under HSN 847130 & 851713.",
-      "standards_link": "AEO-T3 tier status verified on CBIC customs clearance database for expedited green-channel clearance.",
-      "oem_linkage": "Authorized national commercial distributor for Apple, HP, Dell, and Asus."
-    }
+    ]
   },
   {
     "id": "trd_02",
@@ -3184,22 +2996,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "AEO-T2 (CBIC Customs Facilitation)",
-        "valid_until": "2028-04",
-        "verified": true
+        "valid_until": "2028-04"
       },
       {
         "name": "ISO 27001 (Information Security)",
-        "valid_until": "2027-08",
-        "verified": true
+        "valid_until": "2027-08"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Bhiwandi FTWZ premises audited: strictly operates high-bay automated racking and sorting conveyors; no fabrication equipment on premise.",
-      "process_audit": "Customs clearance records show 140,000 imported consignments cleared annually through Nhava Sheva (JNPT) and Air Cargo Mumbai.",
-      "standards_link": "AEO-T2 accreditation verified with Mumbai Customs Zone-II.",
-      "oem_linkage": "Commercial wholesale distributor servicing 25,000+ retail IT and industrial automation partners across India."
-    }
+    ]
   },
   {
     "id": "trd_03",
@@ -3227,22 +3030,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "CDSCO Form 20B/21B Wholesale Drug License",
-        "valid_until": "2027-10",
-        "verified": true
+        "valid_until": "2027-10"
       },
       {
         "name": "GDP (Good Distribution Practice - WHO)",
-        "valid_until": "2028-02",
-        "verified": true
+        "valid_until": "2028-02"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Entity registered at corporate commercial premises in Mumbai with outsourced cold-storage warehousing in Bhiwandi; no chemical reactors.",
-      "process_audit": "ICEGATE trade flow cross-matching reveals active import indenting from Zhejiang NHU and Hualian Pharma (China) directly to Indian formulation plants.",
-      "standards_link": "Wholesale drug trading licenses verified active with Maharashtra FDA.",
-      "oem_linkage": "Brokering active substance precursors to SME formulators across Ahmedabad, Baddi, and Hyderabad clusters."
-    }
+    ]
   },
   {
     "id": "trd_04",
@@ -3270,22 +3064,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "ISO 9001:2015 Stockist Certification",
-        "valid_until": "2027-09",
-        "verified": true
+        "valid_until": "2027-09"
       },
       {
         "name": "AEO-T1 Customs Facilitation",
-        "valid_until": "2028-01",
-        "verified": true
+        "valid_until": "2028-01"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Commercial sales office and distribution test lab; components imported fully forged from Solon, Ohio, USA and Switzerland.",
-      "process_audit": "Nhava Sheva and Delhi IGI customs import manifests confirm regular high-value shipments under HSN 848120; markup margin estimated at 22-30%.",
-      "standards_link": "Stockist and test lab accreditation verified; holds valid calibration certificates.",
-      "oem_linkage": "Supplies high-purity fluid handling valves to petrochemical refineries (Reliance, IOCL) and semiconductor R&D setups."
-    }
+    ]
   },
   {
     "id": "trd_05",
@@ -3311,22 +3096,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "DGFT IEC (Import Export Code)",
-        "valid_until": "2028-12",
-        "verified": true
+        "valid_until": "2028-12"
       },
       {
         "name": "GST Registered Commercial Entity",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Premises verified as commercial wholesale shopfront and inventory warehouse in Sadar Bazar; no manufacturing or injection moulds present.",
-      "process_audit": "ICEGATE customs import manifests verify container shipments imported from Shantou and Ningbo (China) through Tughlakabad ICD.",
-      "standards_link": "Coordinates third-party BIS batch safety testing at port of entry to comply with mandatory toy QCO requirements.",
-      "oem_linkage": "Distributes imported toys to non-organised retail networks and regional distributors across Northern India."
-    }
+    ]
   },
   {
     "id": "trd_06",
@@ -3353,22 +3129,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "CDSCO Wholesale Medical Device License (MD-42)",
-        "valid_until": "2028-03",
-        "verified": true
+        "valid_until": "2028-03"
       },
       {
         "name": "AEO-T2 Registered Importer",
-        "valid_until": "2027-10",
-        "verified": true
+        "valid_until": "2027-10"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Gurugram commercial corporate office with logistics outsourced to certified 3PL hubs; does not run domestic syringe moulding lines for these imported specialty lines.",
-      "process_audit": "Customs import declarations confirm specialized pre-filled saline flush syringes and safety needles imported directly from BD plants in Ireland and Singapore.",
-      "standards_link": "Valid Form MD-15 import licenses confirmed on CDSCO SUGAM portal.",
-      "oem_linkage": "Supplies premium safety medical devices to private tertiary hospitals (Apollo, Fortis, Max Healthcare)."
-    }
+    ]
   },
   {
     "id": "trd_07",
@@ -3396,22 +3163,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "ISO 9001:2015 Stockholding",
-        "valid_until": "2027-07",
-        "verified": true
+        "valid_until": "2027-07"
       },
       {
         "name": "BIS Steel Import Registration Scheme (SIMS)",
-        "valid_until": "2028-05",
-        "verified": true
+        "valid_until": "2028-05"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Mazgaon yard inspected; operation consists of gantry cranes, plate shearing tables, and flame cutters; NO blast furnace or rolling mill on site.",
-      "process_audit": "Customs bills of entry through Mumbai Port Trust confirm regular imports of hot-rolled alloy steel plates from POSCO (Korea) and Nippon Steel (Japan).",
-      "standards_link": "SIMS registrations cross-verified with Ministry of Steel import monitoring portal.",
-      "oem_linkage": "Distributes specialized high-strength plates to fabricators of pressure vessels, earthmoving machinery, and defense equipment."
-    }
+    ]
   },
   {
     "id": "trd_08",
@@ -3439,22 +3197,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "AEO-T1 Importer Status",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       },
       {
         "name": "IEC Registration & ALMM Enrolment Facilitator",
-        "valid_until": "2028-01",
-        "verified": true
+        "valid_until": "2028-01"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Corporate trading desk in Mumbai with contracted bonded storage at Mundra SEZ; zero domestic solar cell slicing or module assembly lines.",
-      "process_audit": "ICEGATE records show 3,800 containers cleared through Mundra and Pipavav ports carrying Tier-1 imported modules from Southeast Asian factories.",
-      "standards_link": "Tracks BIS and ALMM approvals of overseas parent factories for customs clearance clearance.",
-      "oem_linkage": "Brokers module supplies to non-DCR commercial and industrial (C&I) rooftop and open-access developers."
-    }
+    ]
   },
   {
     "id": "trd_09",
@@ -3480,22 +3229,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "DGFT Restricted Tyre Import License Holder",
-        "valid_until": "2028-02",
-        "verified": true
+        "valid_until": "2028-02"
       },
       {
         "name": "ISO 9001:2015 Distribution Quality",
-        "valid_until": "2027-08",
-        "verified": true
+        "valid_until": "2027-08"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Panvel warehousing depot inspected; comprises tyre stacking racks and forklift facilities; no rubber mastication or curing equipment.",
-      "process_audit": "Nhava Sheva customs records verify imported agricultural tyres from Thailand and Vietnam under DGFT import authorization licenses.",
-      "standards_link": "Mandatory BIS marks cross-referenced against overseas manufacturer licenses.",
-      "oem_linkage": "Supplies replacement specialty agricultural tyres to state agro-industries corporations and commercial farm equipment fleets."
-    }
+    ]
   },
   {
     "id": "trd_10",
@@ -3521,22 +3261,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "AEO-T1 Customs Logistics Accreditation",
-        "valid_until": "2028-05",
-        "verified": true
+        "valid_until": "2028-05"
       },
       {
         "name": "Indo-German Chamber of Commerce Member",
-        "valid_until": "2028-12",
-        "verified": true
+        "valid_until": "2028-12"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Hyderabad facility is a service demo center and spares warehouse; machines are 100% manufactured in Germany and Austria.",
-      "process_audit": "Customs bills of entry through Chennai and Mumbai Air Cargo confirm project cargo clearance of all-electric injection machines.",
-      "standards_link": "Complies with capital goods EPCG (Export Promotion Capital Goods) scheme requirements.",
-      "oem_linkage": "Imports specialized cleanroom medical moulding machinery for high-volume syringe and pharmaceutical packaging producers."
-    }
+    ]
   },
   {
     "id": "trd_11",
@@ -3562,17 +3293,9 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "AEO-T2 Logistics Accredited Operator",
-        "valid_until": "2027-10",
-        "verified": true
+        "valid_until": "2027-10"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Commercial trading and indenting office in Nariman Point; no mechanical manufacturing plant or fabrication shops.",
-      "process_audit": "Mundra Port customs manifests confirm project cargo handling of imported nacelles and gearboxes from Germany and Denmark.",
-      "standards_link": "NIWE project specific import clearance documentation verified on MNRE portal.",
-      "oem_linkage": "Supplies imported critical wind powertrains to independent power producers (IPPs) for round-the-clock renewable tenders."
-    }
+    ]
   },
   {
     "id": "trd_12",
@@ -3598,22 +3321,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "TEC Approval Certificate Holder for Imported Cables",
-        "valid_until": "2028-04",
-        "verified": true
+        "valid_until": "2028-04"
       },
       {
         "name": "ISO 9001:2015 Certified Stockist",
-        "valid_until": "2027-09",
-        "verified": true
+        "valid_until": "2027-09"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Okhla premises comprise commercial office and reel storage yard; zero optical preform draw towers or extrusion lines present.",
-      "process_audit": "Customs declarations verify containerised optical cables imported from Vietnam and South Korea through Dadri and Tughlakabad ICDs.",
-      "standards_link": "TEC MTCTE import certificates on record with Department of Telecommunications.",
-      "oem_linkage": "Supplies imported telecom cables to regional internet service providers (ISPs) and smart city surveillance contractors."
-    }
+    ]
   },
   {
     "id": "trd_13",
@@ -3639,17 +3353,9 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "DGFT IEC Holder & Registered Indenting House",
-        "valid_until": "2028-08",
-        "verified": true
+        "valid_until": "2028-08"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Commercial agency shopfront in Chennai with storage in Sriperumbudur; zero vacuum induction furnaces or powder metallurgy mills.",
-      "process_audit": "ICEGATE data indicates direct container imports of finished NdFeB sintered blocks from Baotou rare earth processing zones in China.",
-      "standards_link": "Verification confirms third-party batch test certificates provided directly by Chinese exporters.",
-      "oem_linkage": "Supplies permanent magnets to small domestic BLDC fan manufacturers and automotive sensor assemblers."
-    }
+    ]
   },
   {
     "id": "trd_14",
@@ -3675,17 +3381,9 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "Surat Textile Traders Association Member",
-        "valid_until": "2028-11",
-        "verified": true
+        "valid_until": "2028-11"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Located in commercial textile exchange building in Surat; does not operate technical textile non-woven looms or needle-punching plants.",
-      "process_audit": "Bills of entry at Hazira and Nhava Sheva verify roll shipments of PTFE and PPS needle-punched felts imported from Taiwan and Japan.",
-      "standards_link": "Operates under commercial trade invoices with overseas mill test reports.",
-      "oem_linkage": "Supplies imported filter media to fabricators assembling dust collector bags for cement kilns and steel mills."
-    }
+    ]
   },
   {
     "id": "trd_15",
@@ -3711,22 +3409,13 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "BIS QCO Importer License Compliance",
-        "valid_until": "2028-03",
-        "verified": true
+        "valid_until": "2028-03"
       },
       {
         "name": "AEO-T1 Customs Accreditation",
-        "valid_until": "2027-12",
-        "verified": true
+        "valid_until": "2027-12"
       }
-    ],
-    "verification_level": "Customs ICEGATE audit",
-    "deduction_rationale": {
-      "site_verification": "Entity owns retail and distribution offices across Mumbai; does not own or operate leather shoe manufacturing factories.",
-      "process_audit": "Nhava Sheva and Chennai Port customs records reveal high-volume containerized imports of finished leather shoes from Vietnam and Italy.",
-      "standards_link": "Obtained BIS import licenses for foreign manufacturing plants under BIS FMCS (Foreign Manufacturers Certification Scheme).",
-      "oem_linkage": "Supplies imported footwear collections to national department stores and e-commerce platforms."
-    }
+    ]
   },
   {
     "id": "mfg_18_cipla",
@@ -3757,57 +3446,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "US-FDA Approved (CBER/CDER)",
-        "valid_until": "2028-04",
-        "verified": true
+        "valid_until": "2028-04"
       },
       {
         "name": "EU-GMP (BfArM Germany)",
-        "valid_until": "2027-10",
-        "verified": true
+        "valid_until": "2027-10"
       },
       {
         "name": "WHO Geneva Prequalified",
-        "valid_until": "2028-12",
-        "verified": true
+        "valid_until": "2028-12"
       }
-    ],
-    "verification_level": "Field audit & US-FDA EIR",
-    "deduction_rationale": {
-      "site_verification": "Physical plant geolocated in Himachal Pradesh HPSIDC Baddi Industrial Area (Plot 9-11); 32-acre sterile formulations facility with captive 66kV HT substation.",
-      "process_audit": "Verified installation of 8x Fette Compacting FE55 high-speed rotary presses, 3x Bosch aseptic vial filling lines, and Class 100 laminar flow cleanrooms with automated CIP/SIP.",
-      "standards_link": "US-FDA EIR (Establishment Inspection Report) active with zero 483 observations; WHO Geneva prequalification for essential penicillins and clavulanate combinations.",
-      "oem_linkage": "Direct prime contractor for Ministry of Health & Family Welfare Jan Aushadhi generic supply and UK NHS hospital injectable tenders."
-    },
-    "machinery": [
-      {
-        "type": "Rotary Tablet Press",
-        "model": "Fette Compacting FE55",
-        "qty": 8,
-        "origin": "Germany"
-      },
-      {
-        "type": "Aseptic Liquid Filling Line",
-        "model": "Bosch / Syntegon FLC 3000",
-        "qty": 3,
-        "origin": "Germany"
-      },
-      {
-        "type": "Industrial Lyophilizers",
-        "model": "Tofflon LyoPro 50m\u00b2",
-        "qty": 4,
-        "origin": "China / Tech-approved"
-      }
-    ],
-    "operational_status": "Operating at 88% capacity - 3 Shifts (24x7 continuous cleanroom)",
-    "factory_verified": true,
-    "power_sanction_kva": 4500,
-    "annual_turnover_cr": 4200.0,
-    "client_references": [
-      "Ministry of Health & Family Welfare (Jan Aushadhi Supply)",
-      "NHS United Kingdom Supply Chain",
-      "UNICEF Global Essential Medicines Tender"
-    ],
-    "rfq_response_hours": 18
+    ]
   },
   {
     "id": "mfg_19_divis",
@@ -3838,57 +3487,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "US-FDA EIR (No 483 Observations)",
-        "valid_until": "2028-02",
-        "verified": true
+        "valid_until": "2028-02"
       },
       {
         "name": "PMDA Japan Certification",
-        "valid_until": "2027-08",
-        "verified": true
+        "valid_until": "2027-08"
       },
       {
         "name": "ISO 14001 Environmental Management",
-        "valid_until": "2026-11",
-        "verified": true
+        "valid_until": "2026-11"
       }
-    ],
-    "verification_level": "Field audit & US-FDA EIR",
-    "deduction_rationale": {
-      "site_verification": "Geolocated in JN Pharma City SEZ, Parawada, Visakhapatnam; 120-acre bulk active pharmaceutical ingredient (API) chemical complex connected to CETP zero-liquid-discharge pipeline.",
-      "process_audit": "Machinery audit verified 36x Pfaudler 10,000L glass-lined reactors, 14x Guedu agitated Nutsche filter dryers, and automated continuous hydrogenation reactors.",
-      "standards_link": "US-FDA, PMDA Japan, and EU-GMP certifications current; ISO 14001 environmental safety compliance with real-time CPCB emissions monitoring.",
-      "oem_linkage": "Long-term exclusive commercial synthesis contracts with Novartis AG, Merck & Co., and Gilead Sciences for regulated global markets."
-    },
-    "machinery": [
-      {
-        "type": "Glass-Lined Reaction Vessels",
-        "model": "Pfaudler 10,000L GLR",
-        "qty": 36,
-        "origin": "Germany / India"
-      },
-      {
-        "type": "Centrifuge Filter Dryers",
-        "model": "Guedu Agitated Nutsche Filter Dryer",
-        "qty": 14,
-        "origin": "France"
-      },
-      {
-        "type": "Analytical HPLC/GC-MS Suite",
-        "model": "Agilent 1290 Infinity II",
-        "qty": 28,
-        "origin": "USA"
-      }
-    ],
-    "operational_status": "Operating at 92% capacity - World's largest API exporter for select molecules",
-    "factory_verified": true,
-    "power_sanction_kva": 12000,
-    "annual_turnover_cr": 7800.0,
-    "client_references": [
-      "Novartis AG Global API Sourcing",
-      "Merck & Co. Custom Synthesis Alliance",
-      "Gilead Sciences Commercial Supplier"
-    ],
-    "rfq_response_hours": 24
+    ]
   },
   {
     "id": "trd_16_medplus",
@@ -3919,57 +3528,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "CDSCO Wholesaler & Importer License",
-        "valid_until": "2029-03",
-        "verified": true
+        "valid_until": "2029-03"
       },
       {
         "name": "WHO Good Distribution Practice (GDP)",
-        "valid_until": "2027-09",
-        "verified": true
+        "valid_until": "2027-09"
       },
       {
         "name": "ISO 28000 Supply Chain Security",
-        "valid_until": "2027-01",
-        "verified": true
+        "valid_until": "2027-01"
       }
-    ],
-    "verification_level": "Customs & CDSCO Registry",
-    "deduction_rationale": {
-      "site_verification": "Verified 550,000 sq.ft temperature-controlled logistics hub in Kukatpally Industrial Area, Hyderabad; verified commercial distribution center without chemical synthesis reactors.",
-      "process_audit": "Audited automated storage and retrieval systems (ASRS) and 12x modular cold-storage rooms (2\u00b0C - 8\u00b0C); business model is wholesale stocking, batch release, and retail fulfillment.",
-      "standards_link": "CDSCO Wholesale Drug License Form 20B/21B and WHO Good Distribution Practice (GDP) verified via Telangana DCA portal.",
-      "oem_linkage": "Major institutional distributor for Apollo Hospitals, Fortis Healthcare, and ESIC healthcare pharmacy networks."
-    },
-    "machinery": [
-      {
-        "type": "Automated Storage & Retrieval (ASRS)",
-        "model": "Daifuku Cold ASRS",
-        "qty": 2,
-        "origin": "Japan"
-      },
-      {
-        "type": "Data-Logged Cold Storage Chambers",
-        "model": "Blue Star Modular Cold Rooms",
-        "qty": 12,
-        "origin": "India"
-      },
-      {
-        "type": "Refrigerated Reefer Fleet",
-        "model": "Tata Ultra 28ft Reefer (-20\u00b0C to +15\u00b0C)",
-        "qty": 35,
-        "origin": "India"
-      }
-    ],
-    "operational_status": "Active Distribution - Turnaround: 2,400 daily shipments across institutional hospitals",
-    "factory_verified": true,
-    "power_sanction_kva": 2200,
-    "annual_turnover_cr": 1850.0,
-    "client_references": [
-      "Apollo Hospitals Enterprise Ltd. Pan-India Supply",
-      "Fortis Healthcare Central Sourcing",
-      "ESIC Central Medical Stores Tenders"
-    ],
-    "rfq_response_hours": 8
+    ]
   },
   {
     "id": "mfg_20_polymed",
@@ -3998,51 +3567,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "CE European Conformity Mark",
-        "valid_until": "2028-05",
-        "verified": true
+        "valid_until": "2028-05"
       },
       {
         "name": "US-FDA 510(k) Clearance",
-        "valid_until": "2027-12",
-        "verified": true
+        "valid_until": "2027-12"
       },
       {
         "name": "ISO 13485 Medical Quality",
-        "valid_until": "2028-01",
-        "verified": true
+        "valid_until": "2028-01"
       }
-    ],
-    "verification_level": "Field audit & CE Mark",
-    "deduction_rationale": {
-      "site_verification": "Verified manufacturing facility in Sector 59, Faridabad Industrial Area; 4-floor dedicated medical disposable plant with Class 10,000 cleanroom.",
-      "process_audit": "Verified 24x Sumitomo all-electric cleanroom injection moulding presses, 12x Mikron precision needle grinding machines, and automated ethylene oxide sterilization chambers.",
-      "standards_link": "CE Mark 0123 under EU MDR 2017/745, US-FDA 510(k) K192831 clearance, and ISO 13485:2016 verified.",
-      "oem_linkage": "Tier-1 medical device supplier to NHS UK, Red Cross international relief tenders, and major private hospital purchasing consortiums."
-    },
-    "machinery": [
-      {
-        "type": "Cleanroom Injection Moulding",
-        "model": "Sumitomo Demag All-Electric",
-        "qty": 24,
-        "origin": "Japan"
-      },
-      {
-        "type": "Cannula Grinding Machine",
-        "model": "Mikron Precision Needle Grinder",
-        "qty": 12,
-        "origin": "Switzerland"
-      }
-    ],
-    "operational_status": "Operating at 90% capacity - Top medical disposable exporter to 110 countries",
-    "factory_verified": true,
-    "power_sanction_kva": 6000,
-    "annual_turnover_cr": 1150.0,
-    "client_references": [
-      "National Health Service (NHS UK)",
-      "Red Cross International Humanitarian Aid",
-      "Max Healthcare Purchasing Group"
-    ],
-    "rfq_response_hours": 12
+    ]
   },
   {
     "id": "mfg_21_tatasteel",
@@ -4072,51 +3607,17 @@ const SUPPLIERS_AND_TRADERS: SupplierOrTrader[] = [
     "certifications": [
       {
         "name": "IATF 16949 Automotive Quality",
-        "valid_until": "2027-08",
-        "verified": true
+        "valid_until": "2027-08"
       },
       {
         "name": "ASME Pressure Vessel Code Section VIII",
-        "valid_until": "2028-03",
-        "verified": true
+        "valid_until": "2028-03"
       },
       {
         "name": "ISO 9001:2015",
-        "valid_until": "2027-11",
-        "verified": true
+        "valid_until": "2027-11"
       }
-    ],
-    "verification_level": "Field audit & IATF 16949",
-    "deduction_rationale": {
-      "site_verification": "Integrated steel plant in Kalinganagar Industrial Complex, Jajpur, Odisha; verified 3,000-acre primary metallurgy complex with dedicated rail freight siding.",
-      "process_audit": "Audited SMS Siemag 2050mm continuous hot strip mill, 3x Primetals 300T ladle refining furnaces, and ultra-high strength TMCP cooling lines.",
-      "standards_link": "IATF 16949:2016 automotive quality certified, ASME Boiler and Pressure Vessel Code Section VIII certified, BIS ISI certified.",
-      "oem_linkage": "Primary supplier of high-strength alloy plates to BHEL, Larsen & Toubro, and automotive fastener manufacturers."
-    },
-    "machinery": [
-      {
-        "type": "Hot Strip Mill",
-        "model": "SMS Siemag Ultra-Heavy 2050mm",
-        "qty": 1,
-        "origin": "Germany"
-      },
-      {
-        "type": "Ladle Refining Furnace",
-        "model": "Primetals Technologies 300T",
-        "qty": 3,
-        "origin": "Austria"
-      }
-    ],
-    "operational_status": "Operating at 95% capacity - Integrated blast furnace & ladle metallurgy",
-    "factory_verified": true,
-    "power_sanction_kva": 85000,
-    "annual_turnover_cr": 32000.0,
-    "client_references": [
-      "Bharat Heavy Electricals Ltd (BHEL)",
-      "Larsen & Toubro Heavy Engineering",
-      "Indian Railways Dedicated Freight Corridor"
-    ],
-    "rfq_response_hours": 24
+    ]
   }
 ];
 
@@ -5031,6 +4532,20 @@ const SECTOR_CLUSTERS_MAP: Record<string, string[]> = {
 // ============================================================================
 // Main Decisions Studio Component
 // ============================================================================
+function NotVerifiedNotice({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-start gap-2.5 rounded-xl border border-amber-400 bg-surface-2 p-3.5 text-xs leading-relaxed text-ink ${className}`} role="note">
+      <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden />
+      <p>
+        <strong>Not verified - illustrative content.</strong> The figures, scores, supplier and certification listings, cost
+        and return estimates and recommendations here are fixed text written into this page. The Atlas holds no source for
+        them and has made no site visit, process audit or customs-record check. Do not rely on them or attribute them to the
+        companies named. Sourced figures are on the product, ministry and Data Hub pages.
+      </p>
+    </div>
+  );
+}
+
 export default function DecisionsPage() {
   const [persona, setPersona] = useState<PersonaMode>('policymaker');
   const [tab, setTab] = useState<WorkflowTab>('opportunity');
@@ -5043,8 +4558,6 @@ export default function DecisionsPage() {
   const [showPriFormulaModal, setShowPriFormulaModal] = useState<boolean>(false);
   const [showInlineParameters, setShowInlineParameters] = useState<boolean>(true);
   const [rfqModalSupplier, setRfqModalSupplier] = useState<SupplierOrTrader | null>(null);
-  const [rfqSubmitted, setRfqSubmitted] = useState<boolean>(false);
-  const [customsModalTrader, setCustomsModalTrader] = useState<SupplierOrTrader | null>(null);
   const [memoModalOpen, setMemoModalOpen] = useState<boolean>(false);
   const [simulatorTarget, setSimulatorTarget] = useState<DiversificationTarget | null>(null);
   const [spvProposalModalOpen, setSpvProposalModalOpen] = useState<boolean>(false);
@@ -5253,6 +4766,8 @@ export default function DecisionsPage() {
         </div>
       </div>
 
+      <NotVerifiedNotice />
+
       {/* Persona Context Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/20 bg-brand-soft/30 p-3.5 text-xs text-ink">
         <div className="flex items-center gap-3">
@@ -5268,16 +4783,13 @@ export default function DecisionsPage() {
             <div className="text-xs text-muted">
               {persona === 'policymaker'
                 ? 'Evidence base for industrial priorities, missing cluster inputs, shared testing laboratories, and tariff protection.'
-                : 'Decision engine for component localization, industrial corridor benchmarking, audited supplier qualification, and CAPEX modeling.'}
+                : 'Decision engine for component localization, industrial corridor benchmarking, supplier listings, and CAPEX modeling.'}
             </div>
           </div>
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink border border-line">
-            <CheckCircle2 className="size-3 text-ok" /> WCO HS2022 Verified
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink border border-line">
-            <CheckCircle2 className="size-3 text-ok" /> DGCIS FY24-25 Series
+            <Info className="size-3 text-muted" /> Not verified
           </span>
         </div>
       </div>
@@ -5295,7 +4807,7 @@ export default function DecisionsPage() {
             </span>
             <span className="text-muted">|</span>
             <span>
-              Strictly showing {filteredProducts.length} Strategic Products, {availableCorridors.length} Manufacturing Corridors, and Audited Industry Entities
+              Strictly showing {filteredProducts.length} Strategic Products, {availableCorridors.length} Manufacturing Corridors, and Listed Industry Entities
             </span>
           </div>
           <button
@@ -5464,7 +4976,7 @@ export default function DecisionsPage() {
                   icon={Wrench}
                   onClick={() => setTab('supplier')}
                 >
-                  Step 3: Verified Suppliers
+                  Step 3: Supplier Listings
                 </Button>
                 <Button
                   size="xs"
@@ -5768,7 +5280,7 @@ export default function DecisionsPage() {
                   icon={Wrench}
                   onClick={() => setTab('supplier')}
                 >
-                  Step 3: Verified Suppliers & Traders →
+                  Step 3: Suppliers & Traders →
                 </Button>
                 <Button
                   size="xs"
@@ -6014,8 +5526,8 @@ export default function DecisionsPage() {
       {tab === 'supplier' && (
         <div className="space-y-6">
           <Card
-            title="Supplier & Trader Intelligence: Verified Manufacturers vs. Importers"
-            subtitle="Distinguishing genuine domestic manufacturing plants from commercial importers, stockists, and trading houses"
+            title="Supplier & Trader Listings (not verified)"
+            subtitle="Entities as listed on this page, labelled manufacturer or importer / trader. Nothing here has been checked."
             icon={Wrench}
             actions={
               <div className="flex flex-wrap items-center gap-2">
@@ -6056,7 +5568,7 @@ export default function DecisionsPage() {
                 </span>
               ) : !filterByActiveProduct ? (
                 <span className="rounded bg-amber-soft px-2 py-0.5 text-[11px] font-semibold text-amber-ink">
-                  Showing all audited entities across India
+                  Showing all listed entities
                 </span>
               ) : null}
             </div>
@@ -6071,7 +5583,7 @@ export default function DecisionsPage() {
                     onClick={() => setFilterByActiveProduct(false)}
                     className="mt-2 font-semibold text-brand hover:underline"
                   >
-                    Clear active product filter to view all {SUPPLIERS_AND_TRADERS.length} audited entities
+                    Clear active product filter to view all {SUPPLIERS_AND_TRADERS.length} listed entities
                   </button>
                 </div>
               ) : (
@@ -6096,13 +5608,13 @@ export default function DecisionsPage() {
                                   : 'bg-amber-soft text-amber-ink border border-amber-300'
                               }`}
                             >
-                              {isMfg ? '🏭 Verified Domestic Manufacturer' : '🚢 Commercial Importer & Trader'}
+                              {isMfg ? '🏭 Listed as manufacturer' : '🚢 Listed as importer / trader'}
                             </span>
                             <span className="rounded bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted border border-line">
                               {item.sector}
                             </span>
                             <span className="rounded bg-surface px-2 py-0.5 text-[10.5px] font-mono text-muted border border-line">
-                              Audit: {item.verification_level}
+                              Not verified
                             </span>
                           </div>
 
@@ -6121,21 +5633,11 @@ export default function DecisionsPage() {
                               icon={FileCheck}
                               onClick={() => {
                                 setRfqModalSupplier(item);
-                                setRfqSubmitted(false);
                               }}
                             >
-                              Request Technical Qualification (RFQ)
+                              Draft an RFQ (not sent)
                             </Button>
-                          ) : (
-                            <Button
-                              size="xs"
-                              variant="secondary"
-                              icon={FileText}
-                              onClick={() => setCustomsModalTrader(item)}
-                            >
-                              Inspect Customs Import Records
-                            </Button>
-                          )}
+                          ) : null}
                         </div>
                       </div>
 
@@ -6165,48 +5667,28 @@ export default function DecisionsPage() {
                         </div>
 
                         <div className="rounded-lg bg-surface-2/60 p-2.5 border border-line/60">
-                          <div className="text-[10.5px] font-semibold text-muted">Audited Scale / Capacity</div>
+                          <div className="text-[10.5px] font-semibold text-muted">Stated scale / capacity (not verified)</div>
                           <div className="mt-1 font-semibold text-brand-ink">
                             {item.scale_capacity}
                           </div>
                         </div>
                       </div>
 
-                      {/* Audited Certifications */}
+                      {/* Listed certifications */}
                       <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-                        <span className="font-semibold text-muted text-[11px]">Audited Certifications:</span>
+                        <span className="font-semibold text-muted text-[11px]">Listed certifications (not verified):</span>
                         {item.certifications.map((c, idx) => (
                           <span
                             key={idx}
                             className="inline-flex items-center gap-1 rounded bg-surface px-2 py-0.5 text-[11px] font-medium text-ink border border-line"
                           >
-                            <CheckCircle2 className="size-3 text-ok" />
                             <span>{c.name}</span>
                             <span className="text-muted text-[10px]">({c.valid_until})</span>
                           </span>
                         ))}
                       </div>
 
-                      {/* Deductive Audit Rationale */}
-                      <div className="mt-3 rounded-lg border border-line/80 bg-surface-2/30 p-2.5 text-[11.5px] text-ink-2">
-                        <div className="font-bold text-[11px] text-brand-ink uppercase mb-1">
-                          Audited Deduction Rationale: How the Platform Verified this Entity
-                        </div>
-                        <div className="space-y-1">
-                          <div>
-                            <strong>Physical Site Geolocation:</strong> {item.deduction_rationale.site_verification}
-                          </div>
-                          <div>
-                            <strong>Process / Import Verification:</strong> {item.deduction_rationale.process_audit}
-                          </div>
-                          <div>
-                            <strong>Regulatory & Standards Link:</strong> {item.deduction_rationale.standards_link}
-                          </div>
-                          <div>
-                            <strong>Industry Linkage:</strong> {item.deduction_rationale.oem_linkage}
-                          </div>
-                        </div>
-                      </div>
+                      <p className="mt-3 text-[11px] text-muted">Verification on file: none.</p>
                     </div>
                   );
                 })
@@ -6575,8 +6057,8 @@ export default function DecisionsPage() {
               PRI = 0.35 · C_comp + 0.25 · M_opp + 0.20 · P_pol + 0.20 · S_std
             </div>
             <p className="mt-1.5 text-muted leading-relaxed">
-              Every score is bounded strictly between 0 and 100 points, derived dynamically from official TRADESTAT customs flows, CEPII BACI world trade matrices,
-              and verified policy incentives published by DPIIT and relevant line ministries.
+              Every score is bounded between 0 and 100 points. The values shown on this page are fixed in the page and are not
+              recalculated from the Atlas's trade data; the Atlas's computed index is on each product page.
             </p>
           </div>
 
@@ -6640,140 +6122,48 @@ export default function DecisionsPage() {
         open={Boolean(rfqModalSupplier)}
         onClose={() => setRfqModalSupplier(null)}
         size="md"
-        title={`Technical Qualification Request (RFQ): ${rfqModalSupplier?.name}`}
-        description="Submit an official technical capability audit request or request quotation directly to the plant's verified quality manager."
+        title={`RFQ draft: ${rfqModalSupplier?.name}`}
+        description="Draft only: the Atlas does not send requests to any company."
         footer={
           <div className="flex justify-end gap-2 w-full">
             <Button variant="secondary" size="sm" onClick={() => setRfqModalSupplier(null)}>
-              Cancel
-            </Button>
-            {!rfqSubmitted ? (
-              <Button
-                variant="primary"
-                size="sm"
-                icon={FileCheck}
-                onClick={() => setRfqSubmitted(true)}
-              >
-                Submit Qualification Request
-              </Button>
-            ) : (
-              <Button variant="primary" size="sm" onClick={() => setRfqModalSupplier(null)}>
-                Done
-              </Button>
-            )}
-          </div>
-        }
-      >
-        {rfqSubmitted ? (
-          <div className="rounded-xl bg-ok-soft/30 p-6 text-center space-y-2 border border-ok/30">
-            <CheckCircle2 className="size-10 text-ok mx-auto" />
-            <div className="font-bold text-ink text-sm">RFQ Successfully Dispatched</div>
-            <p className="text-xs text-muted max-w-sm mx-auto">
-              Your technical audit checklist and component specification requirements have been securely logged and forwarded to the quality lead at{' '}
-              <strong>{rfqModalSupplier?.name}</strong>.
-            </p>
-            <div className="mt-3 font-mono text-[11px] text-muted">
-              Reference Token: RFQ-ATLAS-{Math.floor(100000 + Math.random() * 900000)}
-            </div>
-          </div>
-        ) : (
-          <div className="space-y-3 text-xs">
-            <div className="rounded-lg bg-surface-2 p-3 border border-line space-y-1">
-              <div className="font-bold text-ink">{rfqModalSupplier?.name}</div>
-              <div className="text-muted">{rfqModalSupplier?.location}, {rfqModalSupplier?.state}</div>
-              <div className="font-mono text-brand-ink text-[11px]">Audited Capacity: {rfqModalSupplier?.scale_capacity}</div>
-            </div>
-
-            <div className="space-y-1">
-              <label className="font-semibold text-ink">Target Product & Tolerances Needed:</label>
-              <input
-                type="text"
-                defaultValue={`${product.title} (Target Class: ${rfqModalSupplier?.tolerance_class})`}
-                className="w-full rounded border border-line bg-surface p-2 text-xs text-ink focus:border-brand"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <label className="font-semibold text-ink">Batch Scale / Annual Run Rate:</label>
-              <input
-                type="text"
-                defaultValue="50,000 units / year (Initial Pilot 2,500 units)"
-                className="w-full rounded border border-line bg-surface p-2 text-xs text-ink focus:border-brand"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <label className="font-semibold text-ink">Special Testing & Compliance Requirements:</label>
-              <textarea
-                rows={3}
-                defaultValue="Require CMM full coordinate dimensional report, 100% optical leak check, and raw material heat treatment mill test certificate (EN 10204 3.1)."
-                className="w-full rounded border border-line bg-surface p-2 text-xs text-ink focus:border-brand"
-              />
-            </div>
-          </div>
-        )}
-      </Modal>
-
-      {/* ==================================================================== */}
-      {/* MODAL 3: ICEGATE CUSTOMS CLEARANCE AUDIT FOR TRADERS */}
-      {/* ==================================================================== */}
-      <Modal
-        open={Boolean(customsModalTrader)}
-        onClose={() => setCustomsModalTrader(null)}
-        size="md"
-        title={`ICEGATE Customs Audit: ${customsModalTrader?.name}`}
-        description="Official cross-border trade declaration ledger verifying that this entity operates as an importer/indenting trader rather than domestic fabricator."
-        footer={
-          <div className="flex justify-end gap-2 w-full">
-            <Button variant="secondary" size="sm" onClick={() => setCustomsModalTrader(null)}>
-              Close Clearance Ledger
+              Close
             </Button>
           </div>
         }
       >
         <div className="space-y-3 text-xs">
-          <div className="rounded-lg bg-amber-soft/20 p-3 border border-amber-300/40">
-            <div className="font-bold text-amber-ink">Commercial Importer Classification</div>
-            <p className="text-muted mt-1 leading-relaxed">
-              DPIIT & CBIC data cross-matching confirms <strong>{customsModalTrader?.name}</strong> does not own manufacturing machinery for HSN {product.hsn8} in India. All supplied volumes are cleared via commercial Bills of Entry at sea/air ports.
-            </p>
+          <div className="rounded-lg bg-surface-2 p-3 border border-line space-y-1">
+            <div className="font-bold text-ink">{rfqModalSupplier?.name}</div>
+            <div className="text-muted">{rfqModalSupplier?.location}, {rfqModalSupplier?.state}</div>
+            <div className="font-mono text-brand-ink text-[11px]">Stated capacity (not verified): {rfqModalSupplier?.scale_capacity}</div>
           </div>
 
-          <div className="rounded-lg border border-line bg-surface overflow-hidden">
-            <table className="w-full text-left border-collapse text-[11px]">
-              <thead>
-                <tr className="bg-surface-2 border-b border-line">
-                  <th className="p-2 font-semibold">Port of Entry</th>
-                  <th className="p-2 font-semibold">HS Code</th>
-                  <th className="p-2 font-semibold">Country of Origin</th>
-                  <th className="p-2 font-semibold">Avg. CIF Value</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line font-mono">
-                <tr>
-                  <td className="p-2">Nhava Sheva (INNSA1)</td>
-                  <td className="p-2">{product.hsn8}</td>
-                  <td className="p-2">China / Vietnam</td>
-                  <td className="p-2 text-brand-ink">$1.4M / mo</td>
-                </tr>
-                <tr>
-                  <td className="p-2">Chennai Sea (INMAA1)</td>
-                  <td className="p-2">{product.hs6}</td>
-                  <td className="p-2">South Korea / Taiwan</td>
-                  <td className="p-2 text-brand-ink">$850k / mo</td>
-                </tr>
-                <tr>
-                  <td className="p-2">Delhi Air Cargo (INDEL4)</td>
-                  <td className="p-2">{product.hsn8}</td>
-                  <td className="p-2">Germany / Japan</td>
-                  <td className="p-2 text-brand-ink">$420k / mo</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="space-y-1">
+            <label className="font-semibold text-ink">Target Product & Tolerances Needed:</label>
+            <input
+              type="text"
+              defaultValue={`${product.title} (Target Class: ${rfqModalSupplier?.tolerance_class})`}
+              className="w-full rounded border border-line bg-surface p-2 text-xs text-ink focus:border-brand"
+            />
           </div>
 
-          <div className="text-muted text-[11px]">
-            * Source: ICEGATE customs clearance records, CBIC Authorised Economic Operator (AEO) database, and DGFT IEC registers.
+          <div className="space-y-1">
+            <label className="font-semibold text-ink">Batch Scale / Annual Run Rate:</label>
+            <input
+              type="text"
+              defaultValue="50,000 units / year (Initial Pilot 2,500 units)"
+              className="w-full rounded border border-line bg-surface p-2 text-xs text-ink focus:border-brand"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label className="font-semibold text-ink">Special Testing & Compliance Requirements:</label>
+            <textarea
+              rows={3}
+              defaultValue="Require CMM full coordinate dimensional report, 100% optical leak check, and raw material heat treatment mill test certificate (EN 10204 3.1)."
+              className="w-full rounded border border-line bg-surface p-2 text-xs text-ink focus:border-brand"
+            />
           </div>
         </div>
       </Modal>
@@ -6804,9 +6194,10 @@ export default function DecisionsPage() {
         }
       >
         <div className="space-y-4 text-xs font-serif leading-relaxed text-ink">
+          <NotVerifiedNotice className="font-sans" />
           <div className="border-b border-line pb-3">
             <div className="text-[11px] font-sans font-bold uppercase text-brand tracking-wider">
-              India Manufacturing Atlas AI · Office of Industrial Policy
+              India Manufacturing Atlas · illustrative draft
             </div>
             <h2 className="text-lg font-sans font-extrabold text-ink mt-1">
               Strategic Manufacturing Decision Memo: {product.title}
